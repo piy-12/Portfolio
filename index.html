@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piyush Ahuja — Software & AI Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            canvas: '#FAFAFA',
+            ink: '#0F172A',
+            muted: '#475569',
+            accent: '#2563EB',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAFAFA;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Dot Matrix Background */
+    .bg-dots {
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Smooth Card Lift */
+    .project-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.08);
+      border-color: #CBD5E1;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Soft Floating Animation for Visual Mockups */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-slow {
+      animation: gentleFloat 5s ease-in-out infinite;
+    }
+
+    /* Pill Tab Active State */
+    .tab-btn.active {
+      background-color: #0F172A;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- Minimal Sticky Navbar -->
+  <header class="sticky top-0 z-40 bg-[#FAFAFA]/85 backdrop-blur-md border-b border-slate-200/70">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="font-bold text-lg tracking-tight text-slate-900">
+        Piyush Ahuja
+      </a>
+
+      <nav class="hidden sm:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#projects" class="hover:text-slate-950 transition-colors">Projects</a>
+        <a href="#experience" class="hover:text-slate-950 transition-colors">Experience</a>
+        <a href="#skills" class="hover:text-slate-950 transition-colors">Skills</a>
+        <a href="#contact" class="hover:text-slate-950 transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="./Resume_7.pdf" download="Piyush_Ahuja_Resume.pdf" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition-all shadow-2xs">
+          <i data-lucide="download" class="w-3.5 h-3.5 text-blue-600"></i>
+          <span>Resume</span>
+        </a>
+        <a href="#contact" class="px-4 py-1.5 rounded-full text-xs font-semibold text-white bg-slate-900 hover:bg-blue-600 transition-colors">
+          Get in Touch
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6">
+
+    <!-- HERO SECTION (Clean, Timeless, Uncluttered) -->
+    <section class="pt-16 pb-20 sm:pt-24 sm:pb-24 border-b border-slate-200/70">
+      <div class="max-w-3xl space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-600 shadow-2xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Python & Generative AI Engineer</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
+          Building intelligent products, RAG systems & scalable backends.
+        </h1>
+
+        <p class="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-2xl">
+          I’m <strong class="font-semibold text-slate-900">Piyush Ahuja</strong>—I design and ship full-stack applications, multi-agent LangGraph workflows, and automated AI pipelines that solve real problems.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold transition-all shadow-sm">
+            <span>View Featured Projects</span>
+            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+          </a>
+          <a href="https://github.com/piyush-ahuja" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white hover:bg-slate-50 text-slate-800 text-sm font-semibold border border-slate-200 transition-all">
+            <i data-lucide="github" class="w-4 h-4"></i>
+            <span>GitHub</span>
+          </a>
+          <a href="https://www.linkedin.com/in/piyush-ahuja-056b97382/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white hover:bg-slate-50 text-slate-800 text-sm font-semibold border border-slate-200 transition-all">
+            <i data-lucide="linkedin" class="w-4 h-4 text-blue-600"></i>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN HIGHLIGHT: FEATURED PROJECTS -->
+    <section id="projects" class="py-20 space-y-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-widest text-blue-600 font-semibold">Featured Work</p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mt-1">Flagship Projects</h2>
+        </div>
+        <p class="text-sm text-slate-500 max-w-sm">
+          Deployed production applications combining mobile/web interfaces with RAG and agentic AI.
+        </p>
+      </div>
+
+      <!-- PROJECT 1: FINSIGHT (Highlighted Showcase Card) -->
+      <article class="project-card rounded-3xl p-7 sm:p-10 reveal">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <!-- Left Details -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                Android Mobile App (APK)
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-slate-100 text-slate-600">
+                FinTech • AI Agents
+              </span>
+            </div>
+
+            <div>
+              <h3 class="text-2xl sm:text-3xl font-bold text-slate-900">FinSight — Smart Expense Tracker</h3>
+              <p class="text-slate-600 mt-2 leading-relaxed">
+                A full-stack mobile finance app that automates expense tracking using receipt OCR and LangGraph intelligence—giving users real-time cash flow analytics and personalized budgeting insights.
+              </p>
+            </div>
+
+            <!-- Interactive Feature Switcher inside FinSight -->
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-3">
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="setProjectDetail('finsight', 0, this)" class="tab-btn active px-3 py-1 rounded-lg text-xs font-medium transition-colors">Receipt OCR</button>
+                <button onclick="setProjectDetail('finsight', 1, this)" class="tab-btn px-3 py-1 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition-colors">LangGraph Categorization</button>
+                <button onclick="setProjectDetail('finsight', 2, this)" class="tab-btn px-3 py-1 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition-colors">Cash-Flow Analytics</button>
+              </div>
+              <p id="finsight-detail-text" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Extracts merchant names, line items, dates, and totals directly from scanned receipts—eliminating manual transaction entry.
+              </p>
+            </div>
+
+            <!-- Tech Pills -->
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-md text-xs font-mono bg-slate-100 text-slate-700">Python</span>
+              <span class="px-3 py-1 rounded-md text-xs font-mono bg-slate-100 text-slate-700">LangGraph</span>
+              <span class="px-3 py-1 rounded-md text-xs font-mono bg-slate-100 text-slate-700">LangChain</span>
+              <span class="px-3 py-1 rounded-md text-xs font-mono bg-slate-100 text-slate-700">OCR</span>
+              <span class="px-3 py-1 rounded-md text-xs font-mono bg-slate-100 text-slate-700">Groq API</span>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <!-- REPLACE 'YOUR_FINSIGHT_APK_DOWNLOAD_LINK_HERE' WITH YOUR ACTUAL APK URL -->
+              <a href="https://github.com/piy-12/FinSight/releases/download/v1.0.0/app-release.apk" onclick="checkApkHref(event)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-all shadow-xs">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Download FinSight APK</span>
+              </a>
+              <a href="https://github.com/piy-12" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-slate-50 text-slate-800 text-sm font-semibold border border-slate-200 transition-all">
+                <i data-lucide="github" class="w-4 h-4"></i>
+                <span>View Code</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Interactive UI Preview Card -->
+          <div class="lg:col-span-5 bg-dots rounded-2xl p-6 border border-slate-200/80 flex items-center justify-center">
+            <div class="w-full max-w-[270px] bg-white rounded-3xl p-5 shadow-xl border border-slate-200/90 space-y-4 float-slow">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-[11px] text-slate-400 font-medium">Monthly Spend</p>
+                  <p class="text-xl font-extrabold text-slate-900">₹18,450</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700">-12% vs last mo</span>
+              </div>
+              <div class="space-y-2.5 pt-1">
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-bold">AI</span>
+                    <div>
+                      <p class="text-xs font-semibold text-slate-800">Receipt Scanned</p>
+                      <p class="text-[10px] text-slate-400">Auto-tagged: Food & Dining</p>
+                    </div>
+                  </div>
+                  <span class="text-xs font-bold text-slate-900">₹420</span>
+                </div>
+                <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                  <p class="text-[10px] font-semibold text-emerald-800 uppercase tracking-wider">LangGraph Insight</p>
+                  <p class="text-[11px] text-emerald-700 mt-0.5 leading-snug">You're on track to save ₹3,200 extra this month based on recurring patterns.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 2: INFINITY - KNOWLEDGE HUB (Highlighted Showcase Card) -->
+      <article class="project-card rounded-3xl p-7 sm:p-10 reveal">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <!-- Left Visual Preview Card -->
+          <div class="lg:col-span-5 order-2 lg:order-1 bg-dots rounded-2xl p-6 border border-slate-200/80 flex items-center justify-center">
+            <div class="w-full bg-white rounded-2xl p-5 shadow-xl border border-slate-200/90 space-y-3.5 float-slow">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                </div>
+                <span class="text-[10px] font-mono text-slate-400">infinity-knowledge-hub.vercel.app</span>
+              </div>
+              <div class="space-y-2.5 text-xs">
+                <div class="bg-slate-100 text-slate-800 px-3 py-2 rounded-xl rounded-tl-xs w-4/5 font-medium">
+                  Summarize key architectural bottlenecks from uploaded Q3 docs.
+                </div>
+                <div class="bg-blue-600 text-white px-3.5 py-2.5 rounded-xl rounded-tr-xs ml-auto w-11/12 leading-relaxed shadow-xs">
+                  Based on <strong>3 retrieved chunks</strong>: latency spikes occur during unbatched embedding calls. Recommended fix: async queue + pgvector index.
+                </div>
+                <div class="flex items-center justify-between pt-1 text-[10px] font-mono text-slate-400">
+                  <span>Model: LLaMA via Groq</span>
+                  <span class="text-emerald-600 font-semibold">● Grafana Monitored</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Details -->
+          <div class="lg:col-span-7 order-1 lg:order-2 space-y-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                Live Web App
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-slate-100 text-slate-600">
+                End-to-End RAG • Observability
+              </span>
+            </div>
+
+            <div>
+              <h3 class="text-2xl sm:text-3xl font-bold text-slate-900">Infinity — AI Knowledge Hub</h3>
+              <p class="text-slate-600 mt-2 leading-relaxed">
+                An end-to-end Retrieval-Augmented Generation platform enabling fast, grounded question answering over custom documents—backed by PostgreSQL persistence and Grafana performance dashboards.
+              </p>
+            </div>
+
+            <!-- Interactive Feature Switcher inside Infinity -->
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-3">
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="setProjectDetail('infinity', 0, this)" class="tab-btn active px-3 py-1 rounded-lg text-xs font-medium transition-colors">Ingestion & Chunking</button>
+                <button onclick="setProjectDetail('infinity', 1, this)" class="tab-btn px-3 py-1 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition-colors">LLaMA + Groq Inference</button>
+                <button onclick="setProjectDetail('infinity', 2, this)" class="tab-btn px-3 py-1 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition-colors">PostgreSQL & Grafana</button>
+              </div>
+              <p id="infinity-detail-text" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Parses custom knowledge sources into semantic chunks, generates dense embeddings, and indexes vectors for high-precision retrieval.
+              </p>
+            </div>
+
+            <!-- Tech Pills -->
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-md text-xs font-mono bg-slate-100 text-slate-700">Python</span>
+              <span class="px-3 py-1 rounded-md text-xs font-mono bg-slate-100 text-slate-700">FastAPI / Flask</span>
+              <span class="px-3 py-1 rounded-md text-xs font-mono bg-slate-100 text-slate-700">RAG</span>
+              <span class="px-3 py-1 rounded-md text-xs font-mono bg-slate-100 text-slate-700">Groq / LLaMA</span>
+              <span class="px-3 py-1 rounded-md text-xs font-mono bg-slate-100 text-slate-700">PostgreSQL</span>
+              <span class="px-3 py-1 rounded-md text-xs font-mono bg-slate-100 text-slate-700">Grafana</span>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="https://infinity-knowledge-hub.vercel.app/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-all shadow-xs">
+                <span>Open Live App</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+              <a href="https://github.com/piy-12" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-slate-50 text-slate-800 text-sm font-semibold border border-slate-200 transition-all">
+                <i data-lucide="github" class="w-4 h-4"></i>
+                <span>View Code</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECONDARY PROJECTS (Subtle, Uncluttered Row — Antler + LangGraph Repos) -->
+      <div class="pt-4 space-y-4 reveal">
+        <h3 class="text-sm font-mono uppercase tracking-wider text-slate-500">Additional Builds & Repositories</h3>
+        <div class="grid md:grid-cols-3 gap-5">
+          <!-- Antler (Mentioned cleanly without flagship badge, noted as in progress) -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/90 hover:border-slate-300 transition-all flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200/70">In Progress</span>
+                <a href="https://github.com/piy-12" target="_blank" rel="noopener" class="text-slate-400 hover:text-slate-800">
+                  <i data-lucide="github" class="w-4 h-4"></i>
+                </a>
+              </div>
+              <h4 class="font-bold text-slate-900 text-base">Antler Career Platform</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Full-stack career guidance platform built with 20+ FastAPI endpoints, React, PostgreSQL, and Gemini API for AI roadmaps, resume checks, and mock interviews.
+              </p>
+            </div>
+            <p class="text-[11px] font-mono text-slate-400 pt-4 mt-4 border-t border-slate-100">FastAPI • React • Gemini API</p>
+          </div>
+
+          <!-- LangGraph Multi-Agent Repos -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/90 hover:border-slate-300 transition-all flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">GitHub</span>
+                <a href="https://github.com/piyush-ahuja" target="_blank" rel="noopener" class="text-slate-400 hover:text-slate-800">
+                  <i data-lucide="github" class="w-4 h-4"></i>
+                </a>
+              </div>
+              <h4 class="font-bold text-slate-900 text-base">LangGraph Agent Workflows</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Stateful multi-agent graphs featuring conditional tool routing, self-corrective RAG grading, and deterministic state persistence.
+              </p>
+            </div>
+            <p class="text-[11px] font-mono text-slate-400 pt-4 mt-4 border-t border-slate-100">LangGraph • LangChain • Python</p>
+          </div>
+
+          <!-- n8n Automation Systems -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/90 hover:border-slate-300 transition-all flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">Automation</span>
+                <a href="https://github.com/piyush-ahuja" target="_blank" rel="noopener" class="text-slate-400 hover:text-slate-800">
+                  <i data-lucide="github" class="w-4 h-4"></i>
+                </a>
+              </div>
+              <h4 class="font-bold text-slate-900 text-base">n8n AI Content & Report Flows</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Automated research-to-publish pipelines with LLM source filtering, automated poster generation, daily reporting, and social scheduling.
+              </p>
+            </div>
+            <p class="text-[11px] font-mono text-slate-400 pt-4 mt-4 border-t border-slate-100">n8n • LLMs • REST Webhooks</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION (Separate & Clean) -->
+    <section id="experience" class="py-20 border-t border-slate-200/70 space-y-10 reveal">
+      <div>
+        <p class="text-xs font-mono uppercase tracking-widest text-blue-600 font-semibold">Experience</p>
+        <h2 class="text-3xl font-bold tracking-tight text-slate-900 mt-1">Work History</h2>
+      </div>
+
+      <div class="space-y-6">
+        <!-- Shankar Group -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/90 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xl font-bold text-slate-900">Python Developer Intern</h3>
+              <p class="text-sm font-medium text-blue-600">Shankar Group • Indore, India</p>
+            </div>
+            <span class="text-xs font-mono text-slate-500 bg-slate-100 px-3 py-1 rounded-full w-fit">
+              June 2026 – Present
+            </span>
+          </div>
+
+          <ul class="space-y-2.5 text-sm text-slate-600 leading-relaxed list-disc list-inside">
+            <li>Built Retrieval-Augmented Generation (RAG) pipelines using <strong class="text-slate-800">LangChain</strong> for interactive AI voice bots to improve domain accuracy and response relevance.</li>
+            <li>Implemented automatic multi-level LLM fallback switching (<strong class="text-slate-800">Gemini to Groq</strong>) during rate limits or API failures to keep voice workflows uninterrupted.</li>
+            <li>Engineered parallel <strong class="text-slate-800">n8n automation workflows</strong> covering topic research, LLM source filtering, automated poster generation, daily reports, and multi-platform social publishing.</li>
+            <li>Designed fault-tolerant Python backend services with structured error handling for network drops and external API exceptions.</li>
+          </ul>
+        </div>
+
+        <!-- Future Interns -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/90 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xl font-bold text-slate-900">Data Analytics Intern</h3>
+              <p class="text-sm font-medium text-slate-600">Future Interns</p>
+            </div>
+            <span class="text-xs font-mono text-slate-500 bg-slate-100 px-3 py-1 rounded-full w-fit">
+              Oct 2025 – Nov 2025
+            </span>
+          </div>
+
+          <ul class="space-y-2.5 text-sm text-slate-600 leading-relaxed list-disc list-inside">
+            <li>Cleaned and transformed 5,000+ records using Python (Pandas, NumPy) and Excel, improving consistency and reducing manual preprocessing effort.</li>
+            <li>Performed Exploratory Data Analysis (EDA) across 10+ datasets and built 3 interactive Power BI dashboards with 10+ KPIs.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS & EDUCATION (Compact & Clean) -->
+    <section id="skills" class="py-20 border-t border-slate-200/70 space-y-10 reveal">
+      <div>
+        <p class="text-xs font-mono uppercase tracking-widest text-blue-600 font-semibold">Capabilities</p>
+        <h2 class="text-3xl font-bold tracking-tight text-slate-900 mt-1">Tech Stack & Education</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/90 space-y-3">
+          <h3 class="font-bold text-slate-900 text-sm">AI, Agents & Automation</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-100 text-slate-700">LangChain</span>
+            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-100 text-slate-700">LangGraph</span>
+            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-100 text-slate-700">RAG</span>
+            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-100 text-slate-700">n8n</span>
+            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-100 text-slate-700">Voice Bots</span>
+            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-100 text-slate-700">Prompt Engineering</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/90 space-y-3">
+          <h3 class="font-bold text-slate-900 text-sm">Backend, Languages & Data</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-100 text-slate-700">Python</span>
+            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-100 text-slate-700">FastAPI</span>
+            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-100 text-slate-700">Flask</span>
+            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-100 text-slate-700">PostgreSQL</span>
+            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-100 text-slate-700">MySQL</span>
+            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-100 text-slate-700">Vector DBs</span>
+            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-100 text-slate-700">C++ / SQL</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/90 space-y-3">
+          <h3 class="font-bold text-slate-900 text-sm">Education & Cloud</h3>
+          <p class="text-xs text-slate-700 font-semibold">Integrated MCA (2022–2027)</p>
+          <p class="text-xs text-slate-500">Acropolis Institute of Technology & Research</p>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-100 text-slate-700">Docker</span>
+            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-100 text-slate-700">AWS</span>
+            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-100 text-slate-700">Git & GitHub</span>
+            <span class="px-2.5 py-1 rounded-md text-xs bg-slate-100 text-slate-700">Grafana</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-20 border-t border-slate-200/70 reveal">
+      <div class="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200/90 flex flex-col md:flex-row md:items-center justify-between gap-8">
+        <div class="space-y-3 max-w-xl">
+          <p class="text-xs font-mono uppercase tracking-widest text-blue-600 font-semibold">Contact</p>
+          <h2 class="text-3xl font-bold tracking-tight text-slate-900">Let’s build something together.</h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Reach out for Python, Backend, or Generative AI engineering opportunities, or to discuss any of my projects.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
+          <button onclick="copyEmail()" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold transition-colors">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            <span id="email-btn-text">piyushahuja169@gmail.com</span>
+          </button>
+          <div class="flex items-center justify-center gap-3">
+            <a href="https://www.linkedin.com/in/piyush-ahuja-056b97382/" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition-colors">
+              <i data-lucide="linkedin" class="w-3.5 h-3.5 text-blue-600"></i>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://github.com/piy-12" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition-colors">
+              <i data-lucide="github" class="w-3.5 h-3.5"></i>
+              <span>GitHub</span>
+            </a>
+          </div>
+          <p class="text-center text-xs font-mono text-slate-400 pt-1">+91 87706 96943 • Indore / Dewas, IN</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-6 py-8 border-t border-slate-200/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+    <span>© 2026 Piyush Ahuja</span>
+    <span>Built with clean code & modern web standards</span>
+  </footer>
+
+  <!-- CLEAN RESUME PREVIEW MODAL -->
+  <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <span class="font-bold text-slate-900 text-sm">Piyush Ahuja — Resume</span>
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white hover:bg-blue-600 transition-colors">
+            Print / Save PDF
+          </button>
+          <button onclick="closeResume()" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-5 text-sm text-slate-600">
+        <div>
+          <h3 class="text-xl font-bold text-slate-900">PIYUSH AHUJA</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Dewas / Indore, M.P. • +91 8770696943 • piyushahuja169@gmail.com</p>
+        </div>
+        <div class="space-y-2">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-blue-600 font-semibold">Experience</h4>
+          <div>
+            <p class="font-semibold text-slate-900">Python Developer Intern — Shankar Group <span class="font-normal text-slate-400 text-xs">(June 2026 – Present)</span></p>
+            <p class="text-xs mt-1 leading-relaxed">Built LangChain RAG systems for interactive AI voice bots, Gemini-to-Groq LLM fallback pipelines, and parallel n8n workflows for automated research, poster generation, daily reporting, and social publishing.</p>
+          </div>
+          <div class="pt-2">
+            <p class="font-semibold text-slate-900">Data Analytics Intern — Future Interns <span class="font-normal text-slate-400 text-xs">(Oct 2025 – Nov 2025)</span></p>
+            <p class="text-xs mt-1 leading-relaxed">Cleaned 5,000+ records with Pandas/NumPy, ran EDA across 10+ datasets, and created 3 Power BI dashboards.</p>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-blue-600 font-semibold">Projects</h4>
+          <p class="text-xs"><strong class="text-slate-900">FinSight:</strong> Smart Expense Tracker Mobile App (Python, LangChain, LangGraph, OCR, Groq API).</p>
+          <p class="text-xs"><strong class="text-slate-900">Infinity:</strong> AI-Powered Knowledge Hub (Python, FastAPI/Flask, RAG, LLaMA/Groq, PostgreSQL, Grafana).</p>
+          <p class="text-xs"><strong class="text-slate-900">Antler:</strong> Career Building Platform (Python, FastAPI, React, Gemini API, PostgreSQL).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-full bg-slate-900 text-white text-xs font-medium shadow-lg">
+    <span id="toast-msg">Copied!</span>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // Smooth Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Interactive Project Feature Tabs
+    const projectDetails = {
+      finsight: [
+        "Extracts merchant names, line items, dates, and totals directly from scanned receipts—eliminating manual transaction entry.",
+        "Uses stateful LangGraph agent routing to classify expenses accurately and detect unusual spending spikes.",
+        "Visualizes real-time cash flow, category breakdowns, and personalized monthly savings targets inside the Android app."
+      ],
+      infinity: [
+        "Parses custom knowledge sources into semantic chunks, generates dense embeddings, and indexes vectors for high-precision retrieval.",
+        "Orchestrates low-latency LLaMA inference via Groq API to deliver grounded, citation-backed answers over private documents.",
+        "Persists user sessions and metadata in PostgreSQL while tracking query latency and system health via Grafana dashboards."
+      ]
+    };
+
+    function setProjectDetail(project, index, btn) {
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('active');
+        b.classList.add('text-slate-600');
+      });
+      btn.classList.add('active');
+      btn.classList.remove('text-slate-600');
+      document.getElementById(`${project}-detail-text`).textContent = projectDetails[project][index];
+    }
+
+
+    // Toast & Copy Email
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('hidden');
+      t.classList.add('flex');
+      setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 3000);
+    }
+
+    function copyEmail() {
+      navigator.clipboard.writeText('piyushahuja169@gmail.com');
+      showToast('Email copied: piyushahuja169@gmail.com');
+    }
+
+    function checkApkHref(e) {
+      if (e.currentTarget.getAttribute('href') === 'YOUR_FINSIGHT_APK_DOWNLOAD_LINK_HERE') {
+        e.preventDefault();
+        showToast('Paste your GitHub Release or Drive APK link in index.html!');
+      }
+    }
+  </script>
+</body>
+</html>
